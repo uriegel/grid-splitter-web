@@ -1,5 +1,5 @@
-import '../src/index.js';
-import { HORIZONTAL, VERTICAL } from '../src/index.js';
+import '../dist/standalone/grid-splitter.js';
+import { HORIZONTAL, VERTICAL } from '../dist/standalone/grid-splitter.js';
 const themeChooser = document.getElementById("themeChooser");
 const gridChooser = document.getElementById("gridChooser");
 const secondInvisible = document.getElementById("secondInvisible");
@@ -35,4 +35,3 @@ gridChooser.onchange = () => {
 };
 secondInvisible.onchange = () => splitter.setAttribute("secondInvisible", secondInvisible.checked.toString());
 // TODO: set vertical attribute
-//# sourceMappingURL=index.js.map

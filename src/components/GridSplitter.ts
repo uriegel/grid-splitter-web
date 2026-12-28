@@ -1,3 +1,4 @@
+
 const template = document.createElement('template')
 template.innerHTML = `  
     <style>
@@ -48,33 +49,41 @@ export const HORIZONTAL = "horizontal"
 export const VERTICAL = "vertical"
 
 export class GridSplitter extends HTMLElement {
-    private splitterGrid: HTMLElement
-    private splitter: HTMLElement
-    private first: HTMLElement
-    private second: HTMLElement
+    private splitterGrid!: HTMLElement
+    private splitter!: HTMLElement
+    private first!: HTMLElement
+    private second!: HTMLElement
+    private shadow!: ShadowRoot
 
     constructor() {
         super()
 
         const style = document.createElement("style")
         document.head.appendChild(style)
-        style.sheet?.insertRule(`:root {
+        style.textContent = `:root {
             --gridsplitter-grip-color : gray;
             --gridsplitter-grip-hover-color : rgb(94, 94, 94);
             --gridsplitter-grip-active-color : rgb(61, 61, 61);
-        }`)
-    
-        this.attachShadow({ mode: 'open' })
-        this.shadowRoot?.appendChild(template.content.cloneNode(true))
-        this.splitterGrid = this.shadowRoot!.getElementById("splitterGrid")!
-        this.splitter = this.shadowRoot!.getElementById("splitter")!
-        this.first = this.shadowRoot!.getElementById("first")!
-        this.second = this.shadowRoot!.getElementById("second")!
-        if (this.getAttribute("orientation") == VERTICAL)
-            this.splitterGrid.classList.add("vertical") 
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --gridsplitter-grip-color : darkgray;
+                --gridsplitter-grip-hover-color : rgb(94, 94, 94);
+                --gridsplitter-grip-active-color : rgb(61, 61, 61);
+            }
+        }`
     }
 
     connectedCallback() {
+        this.shadow = this.attachShadow({ mode: "open" })
+        this.shadow.appendChild(template.content.cloneNode(true))
+        this.splitterGrid = this.shadow.getElementById("splitterGrid")!
+        this.splitter = this.shadow.getElementById("splitter")!
+        this.first = this.shadow.getElementById("first")!
+        this.second = this.shadow.getElementById("second")!
+        if (this.getAttribute("orientation") == VERTICAL)
+            this.splitterGrid.classList.add("vertical") 
+
         this.splitter.addEventListener("mousedown", evt => {
             if (evt.which != 1) 
     			return
@@ -129,28 +138,34 @@ export class GridSplitter extends HTMLElement {
             evt.stopPropagation()
             evt.preventDefault()        		
         })
+        
+        this.updateOrientation()
+        this.updateSecondInvisible()
     }
 
     static get observedAttributes() {
         return ['orientation', 'secondinvisible']
     }
 
-    attributeChangedCallback(attributeName: string, _: any, newValue: any) {
+    attributeChangedCallback(attributeName: string, _: any, newValue: string) {
+        if (!this.splitterGrid)
+            return
+        
         switch (attributeName) {
             case "orientation":
-                if (newValue == VERTICAL) 
-                    this.splitterGrid.classList.add("vertical") 
-                else 
-                    this.splitterGrid.classList.remove("vertical") 
+                this.updateOrientation()
                 break
             case "secondinvisible":
-                if (newValue == "true") 
-                    this.splitterGrid.classList.add("secondInvisible")
-                else
-                    this.splitterGrid.classList.remove("secondInvisible")
-                break
+                this.updateSecondInvisible()
         }
     }
-}
 
+    private updateOrientation() {
+        this.splitterGrid.classList.toggle('vertical', this.getAttribute('orientation') == VERTICAL)
+    }
+
+    private updateSecondInvisible() {
+        this.splitterGrid.classList.toggle('secondInvisible', this.getAttribute('secondinvisible') == 'true')
+    }
+}
 customElements.define('grid-splitter', GridSplitter)

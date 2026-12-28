@@ -1,5 +1,5 @@
-import '../src/index.js'
-import { GridSplitter, HORIZONTAL, VERTICAL } from '../src/index.js'
+import '../dist/standalone/grid-splitter.js'
+import { GridSplitter, HORIZONTAL, VERTICAL } from '../dist/standalone/grid-splitter.js'
 
 const themeChooser = document.getElementById("themeChooser")! as HTMLSelectElement
 const gridChooser = document.getElementById("gridChooser")! as HTMLSelectElement
