@@ -3,6 +3,7 @@ const template = document.createElement('template')
 template.innerHTML = `  
     <style>
         #splitterGrid {
+            position: absolute;
             display:flex;
             flex-grow: 1;
             flex-direction: row;        
@@ -72,6 +73,9 @@ export class GridSplitter extends HTMLElement {
                 --gridsplitter-grip-active-color : rgb(61, 61, 61);
             }
         }`
+
+        this.style.position = 'relative'
+        this.style.overflow = 'hidden'
     }
 
     connectedCallback() {
