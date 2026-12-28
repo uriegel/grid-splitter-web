@@ -38,6 +38,6 @@ gridChooser.onchange = () => {
     }
 }
 
-secondInvisible.onchange = () => splitter.setAttribute("secondInvisible", secondInvisible.checked.toString())
+secondInvisible.onchange = () => splitter.secondInvisible = secondInvisible.checked
 
 // TODO: set vertical attribute

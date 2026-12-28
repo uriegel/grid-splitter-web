@@ -164,6 +164,14 @@ export class GridSplitter extends HTMLElement {
         }
     }
 
+    get secondInvisible() {
+        return this.getAttribute("secondInvisible") == "true"
+    }
+
+    set secondInvisible(val: boolean) {
+        this.setAttribute("secondInvisible", val ? "true" : "false" )
+    }
+
     private updateOrientation() {
         this.splitterGrid.classList.toggle('vertical', this.getAttribute('orientation') == VERTICAL)
     }
