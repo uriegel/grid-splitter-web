@@ -1,6 +1,6 @@
 {
   "name": "grid-splitter",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "type": "module",
   "description": "A resizable grid splitter Web Component",
   "main": "./dist/esm/index.js",
@@ -21,8 +21,8 @@
     "build:esm": "tsc",
     "build:standalone": "esbuild src/index.ts --bundle --format=esm --target=es2022 --outfile=dist/standalone/grid-splitter.js",
     "build": "npm run typecheck && npm run build:esm && npm run build:standalone && cp test/grid-splitter.d.ts dist/standalone/grid-splitter.d.ts",
-    "do publish:test": "npm publish --dry-run",
-    "do publish:release": "npm publish"
+    "do publish:test": "npm run build && npm publish --dry-run",
+    "do publish:release": "npm run build && npm publish"
   },
   "repository": {
     "type": "git",
