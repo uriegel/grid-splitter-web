@@ -41,15 +41,15 @@ template.innerHTML = `
         #grip {
             position: absolute;
             top: 0px;
-            left: calc(10px * -1);
-            right: calc(10px * -1);
+            left: calc(var(--gridsplitter-grip-padding) * -1);
+            right: calc(var(--gridsplitter-grip-padding) * -1);
             bottom: 0px;
         }
         #grip.horizontal-grip {
-            top: calc(10px * -1);
+            top: calc(var(--gridsplitter-grip-padding) * -1);
             left: 0px;
             right: 0px;
-            bottom: calc(10px * -1);
+            bottom: calc(var(--gridsplitter-grip-padding) * -1);
         }
     </style>
     <div id="splitterGrid">
@@ -75,6 +75,7 @@ export class GridSplitter extends HTMLElement {
         document.head.appendChild(style)
         style.textContent = `:root {
             --gridsplitter-grip-width: 6px;
+            --gridsplitter-grip-padding: 0px;
             --gridsplitter-grip-color: lightgray;
             --gridsplitter-grip-hover-color: rgb(180, 180, 180);
             --gridsplitter-grip-active-color: rgb(120, 120, 120);

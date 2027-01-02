@@ -1,5 +1,6 @@
 :root .theme {
     --gridsplitter-grip-width: 2px;
+    --gridsplitter-grip-padding: 2px;
 }
 
 #root {
