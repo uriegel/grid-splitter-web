@@ -15,7 +15,9 @@ template.innerHTML = `
             display: flex;
         }     
         #splitter {
-            flex: 0 0 6px;
+            flex-grow: 0;
+            flex-shrink: 0;
+            flex-basis: var(--gridsplitter-grip-width);
             cursor: ew-resize;
             transition: background-color 0.4s;
             background-color: var(--gridsplitter-grip-color);
@@ -62,15 +64,16 @@ export class GridSplitter extends HTMLElement {
         const style = document.createElement("style")
         document.head.appendChild(style)
         style.textContent = `:root {
-            --gridsplitter-grip-color : gray;
-            --gridsplitter-grip-hover-color : rgb(94, 94, 94);
-            --gridsplitter-grip-active-color : rgb(61, 61, 61);
+            --gridsplitter-grip-width: 6px;
+            --gridsplitter-grip-color: lightgray;
+            --gridsplitter-grip-hover-color: rgb(180, 180, 180);
+            --gridsplitter-grip-active-color: rgb(120, 120, 120);
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --gridsplitter-grip-color : darkgray;
-                --gridsplitter-grip-hover-color : rgb(94, 94, 94);
-                --gridsplitter-grip-active-color : rgb(61, 61, 61);
+                --gridsplitter-grip-color: darkgray;
+                --gridsplitter-grip-hover-color: rgb(94, 94, 94);
+                --gridsplitter-grip-active-color: rgb(61, 61, 61);
             }
         }`
 
