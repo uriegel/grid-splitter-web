@@ -21,6 +21,7 @@ template.innerHTML = `
             cursor: ew-resize;
             transition: background-color 0.4s;
             background-color: var(--gridsplitter-grip-color);
+            position: relative;
         }
         #splitter:hover {
             background-color: var(--gridsplitter-grip-hover-color);
@@ -37,12 +38,27 @@ template.innerHTML = `
         .vertical #splitter {
             cursor: ns-resize;
         }
+        #grip {
+            position: absolute;
+            top: 0px;
+            left: calc(10px * -1);
+            right: calc(10px * -1);
+            bottom: 0px;
+        }
+        #grip.horizontal-grip {
+            top: calc(10px * -1);
+            left: 0px;
+            right: 0px;
+            bottom: calc(10px * -1);
+        }
     </style>
     <div id="splitterGrid">
         <div class="slot" id="first">
             <slot name="first"></slot>
         </div>
-        <div id="splitter"></div>
+        <div id="splitter">
+            <div id="grip"></div>
+        </div>
         <div class="slot" id="second">
             <slot name="second"></slot>
         </div>
@@ -52,12 +68,6 @@ export const HORIZONTAL = "horizontal"
 export const VERTICAL = "vertical"
 
 export class GridSplitter extends HTMLElement {
-    private splitterGrid!: HTMLElement
-    private splitter!: HTMLElement
-    private first!: HTMLElement
-    private second!: HTMLElement
-    private shadow!: ShadowRoot
-
     constructor() {
         super()
 
@@ -88,8 +98,11 @@ export class GridSplitter extends HTMLElement {
         this.splitter = this.shadow.getElementById("splitter")!
         this.first = this.shadow.getElementById("first")!
         this.second = this.shadow.getElementById("second")!
-        if (this.getAttribute("orientation") == VERTICAL)
-            this.splitterGrid.classList.add("vertical") 
+        this.grip = this.shadow.getElementById("grip")!
+        if (this.getAttribute("orientation") == VERTICAL) {
+            this.splitterGrid.classList.add("vertical")
+            this.grip.classList.add("horizontal-grip")
+        }
 
         this.splitter.addEventListener("mousedown", evt => {
             if (evt.which != 1) 
@@ -177,10 +190,19 @@ export class GridSplitter extends HTMLElement {
 
     private updateOrientation() {
         this.splitterGrid.classList.toggle('vertical', this.getAttribute('orientation') == VERTICAL)
+        this.grip.classList.toggle("horizontal-grip", this.getAttribute('orientation') == VERTICAL)
     }
 
     private updateSecondInvisible() {
         this.splitterGrid.classList.toggle('secondInvisible', this.getAttribute('secondinvisible') == 'true')
     }
+
+    private splitterGrid!: HTMLElement
+    private splitter!: HTMLElement
+    private first!: HTMLElement
+    private second!: HTMLElement
+    private shadow!: ShadowRoot
+    private grip!: HTMLElement
+
 }
 customElements.define('grid-splitter', GridSplitter)
