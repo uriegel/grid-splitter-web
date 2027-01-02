@@ -40,6 +40,7 @@ template.innerHTML = `
         }
         #grip {
             position: absolute;
+            z-index: 1000;
             top: 0px;
             left: calc(var(--gridsplitter-grip-padding) * -1);
             right: calc(var(--gridsplitter-grip-padding) * -1);
